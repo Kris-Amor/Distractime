@@ -16,3 +16,5 @@ jobs:
     steps:
       - run: echo "Deploy workflow placeholder"
       - uses: actions/checkout@v4
+      - run: ls
+      

@@ -24,3 +24,7 @@ jobs:
           aws-region: us-east-1
       - run: aws sts get-caller-identity
       - run: aws cloudformation deploy --template-file cloudformation/site.yml --stack-name distractime-site --no-fail-on-empty-changeset
+      - id: out
+        run: |
+          echo "bucket=$(aws cloudformation describe-stacks --stack-name distractime-site --query "Stacks[0].Outputs[?OutputKey=='BucketName'].OutputValue" --output text)" >> "$GITHUB_OUTPUT"
+          echo "dist=$(aws cloudformation describe-stacks --stack-name distractime-site --query "Stacks[0].Outputs[?OutputKey=='DistributionId'].OutputValue" --output text)" >> "$GITHUB_OUTPUT"

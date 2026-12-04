@@ -1,4 +1,4 @@
-name: Deploy
+name: Deploy S3 Bucket and Upload New Files
 
 on:
   push:

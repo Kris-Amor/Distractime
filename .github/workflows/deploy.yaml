@@ -28,3 +28,7 @@ jobs:
         run: |
           echo "bucket=$(aws cloudformation describe-stacks --stack-name distractime-site --query "Stacks[0].Outputs[?OutputKey=='BucketName'].OutputValue" --output text)" >> "$GITHUB_OUTPUT"
           echo "dist=$(aws cloudformation describe-stacks --stack-name distractime-site --query "Stacks[0].Outputs[?OutputKey=='DistributionId'].OutputValue" --output text)" >> "$GITHUB_OUTPUT"
+      - run: |
+          aws s3 cp index.html "s3://${{ steps.out.outputs.bucket }}/index.html"
+          aws s3 cp style.css "s3://${{ steps.out.outputs.bucket }}/style.css"
+          aws s3 sync js-scripts "s3://${{ steps.out.outputs.bucket }}/js-scripts"
